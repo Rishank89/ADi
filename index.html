@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Business Growth Blueprint | Belts & Wallets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-main: #FBF8F3;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F4EFE6;
+      --text-main: #2C2523;
+      --text-muted: #6E655F;
+      --accent-orange: #D96B27;
+      --accent-orange-hover: #BF5A1B;
+      --accent-soft-orange: #F9EBE0;
+      --accent-brown: #5C3D2E;
+      --border-color: #E8E2D7;
+      --shadow-sm: 0 4px 20px rgba(0,0,0,0.03);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.05);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: var(--bg-main);
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fixed UI Header & Progress */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(251, 248, 243, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-brown);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-badge {
+      background: var(--accent-soft-orange);
+      color: var(--accent-orange);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-orange);
+      color: white;
+      border-color: var(--accent-orange);
+    }
+
+    .progress-bar-container {
+      position: fixed;
+      top: 61px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--border-color);
+      z-index: 99;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent-orange);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Presentation Layout */
+    .presentation-container {
+      width: 100%;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 7rem 2rem 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-content {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      background: var(--accent-soft-orange);
+      color: var(--accent-orange);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--text-muted);
+      max-width: 750px;
+      margin: 0 auto 2.5rem auto;
+      text-align: center;
+      font-weight: 400;
+    }
+
+    /* Generic UI Elements */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--accent-orange);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(217, 107, 39, 0.25);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-orange-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(217, 107, 39, 0.35);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Section 1: Hero */
+    .hero-section {
+      text-align: center;
+    }
+
+    .visual-roadmap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 3rem 0;
+      flex-wrap: wrap;
+    }
+
+    .roadmap-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-brown);
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .roadmap-arrow {
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    /* Section 2: Opportunity Grid */
+    .opportunity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .op-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .op-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-soft-orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem auto;
+      color: var(--accent-orange);
+    }
+
+    .op-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .op-card p {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    /* Section 3: 4 Channels */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .channel-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .channel-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-card-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-orange);
+    }
+
+    .channel-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .channel-tagline {
+      font-size: 0.85rem;
+      color: var(--accent-orange);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .channel-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .channel-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .channel-list li::before {
+      content: "•";
+      color: var(--accent-orange);
+      font-size: 1.2rem;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    /* Section 4: Phase 1 Checklist */
+    .checklist-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .checklist-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--bg-card);
+      padding: 1.25rem 2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      background: var(--accent-soft-orange);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .step-info h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Section 5: Phase 2 Launch */
+    .flow-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 2.5rem 0;
+      background: var(--bg-card);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+
+    .flow-box {
+      background: var(--bg-card-alt);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-brown);
+      white-space: nowrap;
+      text-align: center;
+      flex: 1;
+    }
+
+    .flow-arrow {
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .opt-item {
+      background: var(--bg-card);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent-orange);
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .check-icon {
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    /* Section 6: Phase 3 Marketing */
+    .marketing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .mkt-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mkt-num {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      color: rgba(217, 107, 39, 0.15);
+      font-weight: 700;
+    }
+
+    .mkt-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    /* Section 7: Ad Budget */
+    .budget-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .budget-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .budget-node.highlight {
+      background: var(--accent-brown);
+      color: white;
+      border-color: var(--accent-brown);
+    }
+
+    .budget-node.highlight .node-title {
+      color: var(--accent-orange);
+    }
+
+    .node-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .node-desc {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .callout-box {
+      background: var(--accent-soft-orange);
+      border-left: 4px solid var(--accent-orange);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: var(--accent-brown);
+    }
+
+    /* Section 8: Roadmap */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      position: relative;
+    }
+
+    .timeline-col {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .month-badge {
+      background: var(--accent-orange);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .month-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+    }
+
+    /* Section 9: My Role */
+    .role-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .role-item {
+      background: var(--bg-card);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .prominent-statement {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      padding: 1.75rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-brown);
+      margin-top: 1rem;
+    }
+
+    /* Section 10: Working Model */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .model-col h3 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      color: var(--accent-orange);
+      text-align: center;
+    }
+
+    /* Section 11: Big Picture */
+    .journey-vertical {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: 500px;
+      margin: 2rem auto;
+    }
+
+    .journey-node {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .journey-node.highlight-node {
+      background: var(--accent-orange);
+      color: white;
+      border-color: var(--accent-orange);
+    }
+
+    /* Section 12: Final CTA */
+    .final-card {
+      background: var(--bg-card);
+      border: 2px solid var(--accent-orange);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 800px;
+      margin: 2rem auto 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .author-info {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    .author-name {
+      font-weight: 700;
+      color: var(--accent-brown);
+      font-size: 1rem;
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      section {
+        padding: 5rem 1rem 3rem 1rem;
+        min-height: auto;
+      }
+      
+      header {
+        padding: 0.75rem 1rem;
+      }
+
+      .slide-counter {
+        display: none;
+      }
+
+      .checklist-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .flow-diagram {
+        flex-direction: column;
+      }
+
+      .budget-diagram {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand-title">
+      Growth Blueprint <span class="brand-badge">2026 Strategy</span>
+    </div>
+    <div class="nav-controls">
+      <div class="slide-counter" id="slideCounter">Section 01 / 12</div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" title="Previous Section">↑</button>
+        <button class="nav-btn" id="nextBtn" title="Next Section">↓</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="presentation-container">
+
+    <!-- SECTION 1: HERO -->
+    <section id="sec-1" class="hero-section">
+      <div class="section-content fade-in">
+        <span class="badge-pill">E-Commerce Expansion Strategy</span>
+        <h1>From Offline Store to Online Brand.</h1>
+        <p class="subtitle">A practical digital growth blueprint for expanding your belts & wallets business across India's biggest online marketplaces.</p>
+
+        <div class="visual-roadmap">
+          <div class="roadmap-step">OFFLINE BUSINESS</div>
+          <span class="roadmap-arrow">→</span>
+          <div class="roadmap-step">PRODUCT DIGITIZATION</div>
+          <span class="roadmap-arrow">→</span>
+          <div class="roadmap-step">ONLINE MARKETPLACES</div>
+          <span class="roadmap-arrow">→</span>
+          <div class="roadmap-step">DIGITAL MARKETING</div>
+          <span class="roadmap-arrow">→</span>
+          <div class="roadmap-step" style="background: var(--accent-soft-orange); color: var(--accent-orange); border-color: var(--accent-orange);">SCALABLE ONLINE SALES</div>
+        </div>
+
+        <div style="margin-top: 2.5rem;">
+          <a href="#sec-2" class="btn-primary">
+            Explore The Growth Plan
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CURRENT OPPORTUNITY -->
+    <section id="sec-2">
+      <div class="section-content fade-in">
+        <span class="badge-pill" style="margin: 0 auto 1.25rem auto; display: table;">Strategic Context</span>
+        <h2>The Products Are Ready.<br>Now The Market Needs To Find Them.</h2>
+        <p class="subtitle">You already possess high-quality physical inventory and extensive experience in traditional retail. The next immediate growth leap is extending product visibility beyond physical footprint restrictions to reach pan-India buyers.</p>
+
+        <div class="opportunity-grid">
+          <div class="card op-card">
+            <div class="op-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h4>Current</h4>
+            <p>Offline Business</p>
+          </div>
+
+          <div class="card op-card">
+            <div class="op-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h4>Products</h4>
+            <p>Belts & Wallets</p>
+          </div>
+
+          <div class="card op-card">
+            <div class="op-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h4>Opportunity</h4>
+            <p>Pan-India Online Market</p>
+          </div>
+
+          <div class="card op-card">
+            <div class="op-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h4>Goal</h4>
+            <p>Multiple Sales Channels</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE 4 SALES CHANNELS -->
+    <section id="sec-3">
+      <div class="section-content fade-in">
+        <span class="badge-pill" style="margin: 0 auto 1.25rem auto; display: table;">Distribution Strategy</span>
+        <h2>One Business. Four Digital Sales Channels.</h2>
+        <p class="subtitle">Instead of relying on a single platform, we build a balanced multi-channel digital distribution system.</p>
+
+        <div class="channels-grid">
+          <!-- Shopify -->
+          <div class="card channel-card">
+            <div class="channel-header">
+              <div class="channel-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div>
+                <h3>Shopify</h3>
+              </div>
+            </div>
+            <div class="channel-tagline">"Your Own Digital Store"</div>
+            <ul class="channel-list">
+              <li>Complete ownership of your brand</li>
+              <li>Direct customer relationship & data</li>
+              <li>No dependency on third-party policies</li>
+              <li>Ability to run targeted ad campaigns directly</li>
+              <li>Builds long-term enterprise value</li>
+            </ul>
+          </div>
+
+          <!-- Amazon -->
+          <div class="card channel-card">
+            <div class="channel-header">
+              <div class="channel-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </div>
+              <div>
+                <h3>Amazon</h3>
+              </div>
+            </div>
+            <div class="channel-tagline">"Access to High-Intent Buyers"</div>
+            <ul class="channel-list">
+              <li>Tap into a massive pre-existing customer base</li>
+              <li>High search visibility for accessories</li>
+              <li>Leverage built-in customer platform trust</li>
+              <li>Scale high-volume winning SKUs rapidly</li>
+            </ul>
+          </div>
+
+          <!-- Flipkart -->
+          <div class="card channel-card">
+            <div class="channel-header">
+              <div class="channel-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h3>Flipkart</h3>
+              </div>
+            </div>
+            <div class="channel-tagline">"Reach Indian E-commerce Customers"</div>
+            <ul class="channel-list">
+              <li>Strong footprint across Tier 2 & Tier 3 cities</li>
+              <li>Additional customer acquisition stream</li>
+              <li>Diversifies marketplace platform risks</li>
+              <li>Excellent for testing product volume demand</li>
+            </ul>
+          </div>
+
+          <!-- Meesho -->
+          <div class="card channel-card">
+            <div class="channel-header">
+              <div class="channel-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h3>Meesho</h3>
+              </div>
+            </div>
+            <div class="channel-tagline">"Value & Mass Market Reach"</div>
+            <ul class="channel-list">
+              <li>Direct access to price-conscious buyers</li>
+              <li>High-volume distribution opportunities</li>
+              <li>Minimal seller platform overhead</li>
+              <li>Ideal for liquidating high-inventory styles</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PHASE 1 FOUNDATION -->
+    <section id="sec-4">
+      <div class="section-content fade-in">
+        <span class="badge-pill">Phase 1</span>
+        <h2>Preparing The Business For Online Sales</h2>
+        <p class="subtitle">A solid online launch requires rigorous cataloging and asset creation before driving public traffic.</p>
+
+        <div class="checklist-container">
+          <div class="checklist-item">
+            <div class="step-num">01</div>
+            <div class="step-info">
+              <h4>Product Selection</h4>
+              <p>Curate and identify the top 10-20 strongest belt and wallet designs with reliable stock depth for the initial launch phase.</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="step-num">02</div>
+            <div class="step-info">
+              <h4>Product Photography</h4>
+              <p>Produce high-resolution, clean studio images on neutral backgrounds alongside contextual lifestyle angle shots.</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="step-num">03</div>
+            <div class="step-info">
+              <h4>Product Information Architecture</h4>
+              <p>Structure comprehensive meta-data: crisp titles, persuasive bullet points, accurate material details (genuine leather/PU), sizing specs, color variants, and competitive MRP pricing.</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="step-num">04</div>
+            <div class="step-info">
+              <h4>Brand Presentation</h4>
+              <p>Standardize brand visual identity, logo assets, banner designs, and packaging inserts across every single digital customer touchpoint.</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="step-num">05</div>
+            <div class="step-info">
+              <h4>Inventory Planning</h4>
+              <p>Establish real-time stock sync procedures and warehouse packaging routines to fulfill orders within target timeframe windows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PHASE 2 MARKETPLACE LAUNCH -->
+    <section id="sec-5">
+      <div class="section-content fade-in">
+        <span class="badge-pill">Phase 2</span>
+        <h2>Launch Across Multiple Platforms</h2>
+        <p class="subtitle">Executing synchronized product deployments across digital sales points.</p>
+
+        <div class="flow-diagram">
+          <div class="flow-box">PRODUCT CATALOGUE</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-box">SHOPIFY STORE</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-box">AMAZON LISTINGS</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-box">FLIPKART LISTINGS</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-box">MEESHO LISTINGS</div>
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0 1rem 0;">
+          <p style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--accent-brown); font-weight: 600;">"The goal is not simply to upload products everywhere."</p>
+          <p style="font-size: 1.05rem; color: var(--accent-orange); margin-top: 0.5rem; font-weight: 500;">"The goal is to create optimized listings that customers can actually discover and convert on."</p>
+        </div>
+
+        <div class="opt-grid">
+          <div class="opt-item"><span class="check-icon">✓</span> Search-friendly product titles</div>
+          <div class="opt-item"><span class="check-icon">✓</span> Clear benefit-driven descriptions</div>
+          <div class="opt-item"><span class="check-icon">✓</span> High-quality visual image stacks</div>
+          <div class="opt-item"><span class="check-icon">✓</span> Precise categories & attributes</div>
+          <div class="opt-item"><span class="check-icon">✓</span> Competitive pricing benchmarks</div>
+          <div class="opt-item"><span class="check-icon">✓</span> Keyword & SEO optimization</div>
+          <div class="opt-item"><span class="check-icon">✓</span> Ongoing listing revisions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PHASE 3 DIGITAL MARKETING -->
+    <section id="sec-6">
+      <div class="section-content fade-in">
+        <span class="badge-pill">Phase 3</span>
+        <h2>Products Online ≠ Customers Automatically</h2>
+        <p class="subtitle">Marketplaces supply organic discoverability over time, but proactive digital marketing creates immediate predictable momentum.</p>
+
+        <div class="marketing-grid">
+          <!-- Meta Ads -->
+          <div class="card mkt-card">
+            <div class="mkt-num">01</div>
+            <div class="channel-icon" style="margin-bottom: 1rem;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </div>
+            <h3>META ADS</h3>
+            <p style="font-size: 0.85rem; color: var(--accent-orange); font-weight: 600; margin-bottom: 1rem;">Facebook & Instagram Growth Engine</p>
+            <ul class="channel-list">
+              <li>Visual product awareness campaigns</li>
+              <li>Direct high-intent website traffic generation</li>
+              <li>Retargeting users who left without purchasing</li>
+              <li>Dedicated conversion-focused ad sets</li>
+            </ul>
+          </div>
+
+          <!-- Google Ads -->
+          <div class="card mkt-card">
+            <div class="mkt-num">02</div>
+            <div class="channel-icon" style="margin-bottom: 1rem;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>GOOGLE ADS</h3>
+            <p style="font-size: 0.85rem; color: var(--accent-orange); font-weight: 600; margin-bottom: 1rem;">Search & Shopping Intent Capture</p>
+            <ul class="channel-list">
+              <li>Target buyers searching for "Leather Belts"</li>
+              <li>Capture demand for "Men's Slim Wallets"</li>
+              <li>Google Shopping visually-featured ads</li>
+              <li>High-intent gift item keyword positioning</li>
+            </ul>
+          </div>
+
+          <!-- Content & Social -->
+          <div class="card mkt-card">
+            <div class="mkt-num">03</div>
+            <div class="channel-icon" style="margin-bottom: 1rem;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <h3>CONTENT & SOCIAL</h3>
+            <p style="font-size: 0.85rem; color: var(--accent-orange); font-weight: 600; margin-bottom: 1rem;">Organic Brand Trust Building</p>
+            <ul class="channel-list">
+              <li>Product durability showcases & stress tests</li>
+              <li>Styling advice & outfit matching content</li>
+              <li>Highlighting leather craft details & quality</li>
+              <li>Promotional announcements & review showcases</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: ADVERTISING BUDGET -->
+    <section id="sec-7">
+      <div class="section-content fade-in">
+        <span class="badge-pill">Financial Clarity</span>
+        <h2>Marketing Requires A Separate Growth Budget.</h2>
+        <p class="subtitle">Management and execution services are structured independently from direct platform ad spend to maintain 100% financial transparency.</p>
+
+        <div class="budget-diagram">
+          <div class="budget-node">
+            <div class="node-title">Owner Allocation</div>
+            <div class="node-desc">BUSINESS INVESTMENT</div>
+          </div>
+          <span class="flow-arrow">→</span>
+          <div class="budget-node">
+            <div class="node-title">Platform Assets</div>
+            <div class="node-desc">SETUP & OPERATIONS</div>
+          </div>
+          <span class="flow-arrow">→</span>
+          <div class="budget-node">
+            <div class="node-title">Execution Fee</div>
+            <div class="node-desc">MONTHLY MANAGEMENT</div>
+          </div>
+          <span class="flow-arrow">→</span>
+          <div class="budget-node highlight">
+            <div class="node-title">Direct Media Spend</div>
+            <div class="node-desc">ADVERTISING BUDGET</div>
+          </div>
+        </div>
+
+        <p style="text-align: center; max-width: 700px; margin: 0 auto; color: var(--text-muted); font-size: 0.95rem;">
+          The advertising budget is deployed directly into platforms such as Meta and Google to place your catalog in front of hyper-targeted potential buyers.
+        </p>
+
+        <div class="callout-box" style="max-width: 800px; margin: 2rem auto 0 auto;">
+          <strong>Strategic Principles:</strong> Media budgets can be started conservatively, tested methodically against specific product SKUs, and scaled predictably based on proven performance metrics.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: 90 DAY ROADMAP -->
+    <section id="sec-8">
+      <div class="section-content fade-in">
+        <span class="badge-pill">Execution Plan</span>
+        <h2>The First 90 Days Timeline</h2>
+        <p class="subtitle">A structured roadmap designed for systematic execution without operational overwhelm.</p>
+
+        <div class="timeline">
+          <!-- Month 1 -->
+          <div class="timeline-col">
+            <div class="month-header">
+              <span class="month-badge">M1</span>
+              <span class="month-title">FOUNDATION</span>
+            </div>
+            <ul class="channel-list">
+              <li>Finalize hero product selection</li>
+              <li>Execute studio product photography</li>
+              <li>Draft optimized metadata catalog</li>
+              <li>Build out custom Shopify storefront</li>
+              <li>Setup marketplace seller credentials</li>
+              <li>Publish initial catalog listings</li>
+            </ul>
+          </div>
+
+          <!-- Month 2 -->
+          <div class="timeline-col">
+            <div class="month-header">
+              <span class="month-badge">M2</span>
+              <span class="month-title">LAUNCH</span>
+            </div>
+            <ul class="channel-list">
+              <li>Go live on all 4 platform channels</li>
+              <li>Optimize index placement & search keywords</li>
+              <li>Initiate organic social content cadence</li>
+              <li>Launch initial Meta/Google ad experiments</li>
+              <li>Track early customer user patterns</li>
+            </ul>
+          </div>
+
+          <!-- Month 3 -->
+          <div class="timeline-col">
+            <div class="month-header">
+              <span class="month-badge">M3</span>
+              <span class="month-title">OPTIMIZATION</span>
+            </div>
+            <ul class="channel-list">
+              <li>Identify top 20% bestseller products</li>
+              <li>Revise copy/images for underperforming SKUs</li>
+              <li>Refine ad targeting based on purchase data</li>
+              <li>Improve listing conversion mechanics</li>
+              <li>Scale ad budget into validated winners</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: MY ROLE -->
+    <section id="sec-9">
+      <div class="section-content fade-in">
+        <span class="badge-pill">Execution Partner</span>
+        <h2>My Role In The Growth Process</h2>
+        <p class="subtitle">Acting as your dedicated Digital Growth Manager & E-commerce Execution Partner.</p>
+
+        <div class="role-grid">
+          <div class="role-item"><span class="check-icon">✓</span> Shopify store setup and management</div>
+          <div class="role-item"><span class="check-icon">✓</span> Product listing optimization</div>
+          <div class="role-item"><span class="check-icon">✓</span> Amazon marketplace management</div>
+          <div class="role-item"><span class="check-icon">✓</span> Flipkart marketplace management</div>
+          <div class="role-item"><span class="check-icon">✓</span> Meesho marketplace management</div>
+          <div class="role-item"><span class="check-icon">✓</span> Product catalogue presentation</div>
+          <div class="role-item"><span class="check-icon">✓</span> Digital marketing strategy</div>
+          <div class="role-item"><span class="check-icon">✓</span> Meta & Google ad management</div>
+          <div class="role-item"><span class="check-icon">✓</span> Creative direction & ad copy</div>
+          <div class="role-item"><span class="check-icon">✓</span> Performance monitoring & reporting</div>
+          <div class="role-item"><span class="check-icon">✓</span> Ongoing sales channel optimization</div>
+        </div>
+
+        <div class="prominent-statement">
+          "I handle digital execution and growth strategy while you stay focused on products, inventory, and business operations."
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: WORKING MODEL -->
+    <section id="sec-10">
+      <div class="section-content fade-in">
+        <span class="badge-pill">Operational Framework</span>
+        <h2>A Clear Monthly Working Model</h2>
+        <p class="subtitle">Clean boundaries designed for a productive long-term professional relationship.</p>
+
+        <div class="model-grid">
+          <div class="card model-col">
+            <h3>MY RESPONSIBILITY</h3>
+            <ul class="channel-list">
+              <li>Complete digital setup</li>
+              <li>Marketplace catalog oversight</li>
+              <li>Shopify store management</li>
+              <li>Creative asset strategy</li>
+              <li>Ad campaign setup & optimization</li>
+              <li>Weekly/Monthly analytics reviews</li>
+            </ul>
+          </div>
+
+          <div class="card model-col">
+            <h3>YOUR RESPONSIBILITY</h3>
+            <ul class="channel-list">
+              <li>Physical product availability</li>
+              <li>Stock & inventory readiness</li>
+              <li>Pricing & discount approvals</li>
+              <li>Order packaging & shipping</li>
+              <li>Direct customer dispatches</li>
+              <li>Deciding ad budget allocations</li>
+            </ul>
+          </div>
+
+          <div class="card model-col">
+            <h3>WORKING STRUCTURE</h3>
+            <ul class="channel-list">
+              <li>Fixed monthly professional fee</li>
+              <li>Transparent task responsibilities</li>
+              <li>Regular async & call updates</li>
+              <li>Monthly performance evaluations</li>
+              <li>100% independent business ownership</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-box" style="text-align: center; margin-top: 2rem;">
+          <strong>Relationship Note:</strong> This is a professional execution service relationship designed for stable, multi-channel e-commerce growth.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: THE BIG PICTURE -->
+    <section id="sec-11">
+      <div class="section-content fade-in">
+        <span class="badge-pill">Vision</span>
+        <h2>The Goal Is Bigger Than Just Listing Products.</h2>
+        <p class="subtitle">Building an enterprise asset that creates continuous brand value and automated revenue digital channels.</p>
+
+        <div class="journey-vertical">
+          <div class="journey-node">LOCAL OFFLINE STORE</div>
+          <span class="roadmap-arrow">↓</span>
+          <div class="journey-node">STRUCTURED ONLINE PRESENCE</div>
+          <span class="roadmap-arrow">↓</span>
+          <div class="journey-node">MULTI-MARKETPLACE REACH</div>
+          <span class="roadmap-arrow">↓</span>
+          <div class="journey-node">PROPRIETARY SHOPIFY CHANNEL</div>
+          <span class="roadmap-arrow">↓</span>
+          <div class="journey-node">PROACTIVE DIGITAL MARKETING</div>
+          <span class="roadmap-arrow">↓</span>
+          <div class="journey-node">CUSTOMER DATA & INSIGHTS</div>
+          <span class="roadmap-arrow">↓</span>
+          <div class="journey-node highlight-node">SCALABLE ONLINE BRAND</div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <p style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--accent-brown); font-style: italic;">
+            "Let's build a system where your products are available to customers even when the physical shop is closed."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SECTION -->
+    <section id="sec-12" style="border-bottom: none;">
+      <div class="section-content fade-in">
+        <div style="text-align: center;">
+          <span class="badge-pill">Next Steps</span>
+          <h2>Ready To Take The Next Step?</h2>
+          <p class="subtitle">Start with the right products. Build the right digital foundation. Test, learn and scale.</p>
+        </div>
+
+        <div class="final-card">
+          <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--accent-brown); margin-bottom: 0.75rem;">
+            DIGITAL BUSINESS GROWTH BLUEPRINT
+          </h3>
+          <p style="color: var(--accent-orange); font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem;">
+            Shopify + Amazon + Flipkart + Meesho + Digital Marketing Strategy
+          </p>
+
+          <p style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 2rem;">
+            "Let's Build The Online Side Of The Business."
+          </p>
+
+          <a href="mailto:contact@example.com" class="btn-primary">
+            Initiate Project Discussion
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <div class="author-info">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">PREPARED BY</p>
+            <p class="author-name">Ritik Chauhan</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Digital Marketing & E-commerce Growth</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('section');
+      const progressBar = document.getElementById('progressBar');
+      const slideCounter = document.getElementById('slideCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      
+      let currentSectionIndex = 0;
+
+      // Update progress bar & slide counter
+      const updateProgress = () => {
+        const totalSections = sections.length;
+        const scrollPosition = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const fullHeight = document.body.scrollHeight - windowHeight;
+        
+        // Progress percentage calculation
+        const progress = (scrollPosition / fullHeight) * 100;
+        progressBar.style.width = `${Math.min(progress, 100)}%`;
+
+        // Determine current visible section
+        sections.forEach((section, index) => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= windowHeight * 0.4 && rect.bottom >= windowHeight * 0.4) {
+            currentSectionIndex = index;
+            const formattedIndex = String(index + 1).padStart(2, '0');
+            const formattedTotal = String(totalSections).padStart(2, '0');
+            slideCounter.textContent = `Section ${formattedIndex} / ${formattedTotal}`;
+          }
+        });
+      };
+
+      // Navigation button handlers
+      prevBtn.addEventListener('click', () => {
+        if (currentSectionIndex > 0) {
+          sections[currentSectionIndex - 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentSectionIndex < sections.length - 1) {
+          sections[currentSectionIndex + 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // Keyboard navigation (Up / Down arrows)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          if (currentSectionIndex < sections.length - 1) {
+            sections[currentSectionIndex + 1].scrollIntoView({ behavior: 'smooth' });
+          }
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          if (currentSectionIndex > 0) {
+            sections[currentSectionIndex - 1].scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+
+      // Intersection Observer for scroll animations
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.25
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Window scroll event listener
+      window.addEventListener('scroll', updateProgress);
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
